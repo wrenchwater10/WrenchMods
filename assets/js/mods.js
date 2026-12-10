@@ -17,7 +17,7 @@
      previewImage wide image (16:8 works well)
      gallery      extra images for the Gallery tab
 
-   Put images in assets/img/ and use relative paths such as
+   Put images anywhere in the repo and use relative paths such as
    "./assets/img/my-mod-icon.png". Relative paths work on GitHub Pages
    subpaths like https://user.github.io/repo-name/.
    ========================================================= */
@@ -34,7 +34,7 @@ window.MODS = [
     id: "spotify-hud",
     name: "Wrench's Spotify HUD",
     tagline: "Your Spotify song and synced lyrics, on the Minecraft HUD.",
-    description: `![Spotify HUD Preview 1](./assets/img/spotify-hud-preview.png)
+    description: `![Spotify HUD Preview 1](./spotifyhudfiles/5543f279763c1cd0f8432ff78ce2aab69c230cf0.png)
 
 Client-side Fabric mod for Minecraft 26.3 that puts your current Spotify song and synced lyrics right on your HUD.
 
@@ -62,7 +62,7 @@ Made by wrenchwater10. Lyrics via LRCLIB, font is Inter Medium (OFL). Licensed u
     license: "GPL-3.0-or-later",
     tags: ["HUD", "Utility"],
     icon: "./assets/img/spotify-hud-icon.png",
-    previewImage: "./assets/img/spotify-hud-preview.png",
+    previewImage: "./spotifyhudfiles/5543f279763c1cd0f8432ff78ce2aab69c230cf0.png",
     gallery: [],
   },
 ];
