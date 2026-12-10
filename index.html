@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wrench's mods</title>
+  <meta name="description" content="Fabric mods by wrenchwater10. Downloads come from GitHub Releases.">
+  <meta name="theme-color" content="#121418">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/">wrench's mods</a>
+
+      <label class="search">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input id="searchInput" class="search-input" type="search" placeholder="Search mods" autocomplete="off" aria-label="Search mods">
+      </label>
+
+      <nav class="nav" aria-label="Main">
+        <a class="nav-link" href="#/">Mods</a>
+        <a class="nav-link" href="https://github.com/wrenchwater10" target="_blank" rel="noopener" data-github-profile>GitHub</a>
+        <button class="nav-link" type="button" data-open-install>How to Install</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section id="gridView" aria-labelledby="gridTitle">
+      <div class="toolbar">
+        <h1 class="toolbar-title" id="gridTitle">Mods</h1>
+        <span class="result-count" id="resultCount" aria-live="polite"></span>
+        <div class="toolbar-filters">
+          <select id="filterVersion" class="select" aria-label="Filter by Minecraft version">
+            <option value="all">All versions</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mods-grid" id="modsGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>
+        No mods match these filters. Try another search, or choose another version.
+      </p>
+    </section>
+
+    <section id="detailView" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> wrenchwater10</p>
+      <p>Mods are hosted on GitHub Releases</p>
+    </div>
+  </footer>
+
+  <dialog id="installDialog" aria-labelledby="installTitle">
+    <div class="dialog-head">
+      <h2 id="installTitle">How to install</h2>
+      <button class="icon-btn" type="button" data-close-install aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <ol class="steps">
+        <li>Install the Fabric loader for your Minecraft version.</li>
+        <li>Press <strong>Download Latest</strong> on a mod. The file comes from its GitHub release.</li>
+        <li>Put the <code>.jar</code> file in <code>.minecraft/mods</code>, or in your launcher's mods folder.</li>
+        <li>Start the game with the Fabric profile.</li>
+      </ol>
+      <p class="hint">If the site cannot read the GitHub API, the button opens the release page instead, so you can pick the file yourself.</p>
+    </div>
+  </dialog>
+
+  <script src="./assets/js/mods.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

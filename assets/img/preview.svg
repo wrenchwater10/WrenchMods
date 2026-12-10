@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="Default preview image">
+  <rect width="1200" height="600" fill="#14161a"/>
+  <g stroke="#1f232a" stroke-width="2">
+    <path d="M0 150h1200M0 300h1200M0 450h1200M300 0v600M600 0v600M900 0v600"/>
+  </g>
+  <g fill="none" stroke="#39404b" stroke-width="10" stroke-linejoin="round">
+    <path d="M600 210 700 266v112l-100 56-100-56V266z"/>
+    <path d="M600 322v112M500 266l100 56 100-56"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Default mod icon">
+  <rect width="256" height="256" fill="#1b1e24"/>
+  <g fill="none" stroke="#5b6472" stroke-width="9" stroke-linejoin="round">
+    <path d="M128 60 196 98v76l-68 38-68-38V98z"/>
+    <path d="M128 136v76M60 98l68 38 68-38"/>
+  </g>
+</svg>
