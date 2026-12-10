@@ -172,12 +172,6 @@
       if (el.dataset.repo !== repo) return;
       const kind = el.dataset.gh;
 
-      if (kind === "tag") {
-        const value = $(".stat-value", el) || el;
-        value.textContent = release ? release.tag : "";
-        if (el.hasAttribute("data-hide-empty")) el.hidden = !release || !release.tag;
-      }
-
       if (kind === "updated") {
         el.textContent = release ? fmtDate(release.publishedAt) : "—";
       }
@@ -263,9 +257,6 @@
       rest > 0
         ? `<span class="meta-item" title="${esc(versions.slice(shown.length).join(", "))}">+${rest}</span>`
         : "",
-      `<span class="meta-item is-tag" data-gh="tag" data-repo="${esc(mod.githubRepo)}" data-hide-empty hidden>
-        <span class="stat-value"></span>
-      </span>`,
     ];
 
     return `<div class="meta-row">${items.join("")}</div>`;
@@ -319,7 +310,14 @@
     return esc(text)
       .replace(/`([^`]+)`/g, "<code>$1</code>")
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/&lt;sub&gt;(.*?)&lt;\/sub&gt;/g, '<span class="sub">$1</span>');
+  }
+
+  function imageBlock(alt, src) {
+    const safe = /^(https?:\/\/|\.{0,2}\/)/i.test(src) ? src : "";
+    if (!safe) return "";
+    return `<figure class="desc-figure"><img src="${esc(safe)}" alt="${esc(alt)}" loading="lazy" data-img="preview"></figure>`;
   }
 
   function prose(text) {
@@ -328,6 +326,20 @@
       .map((block) => {
         const lines = block.split("\n").filter((line) => line.trim() !== "");
         if (!lines.length) return "";
+
+        const image = lines[0].trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+        if (image) {
+          const figure = imageBlock(image[1], image[2]);
+          return lines.length > 1 ? figure + prose(lines.slice(1).join("\n")) : figure;
+        }
+
+        if (lines.length === 1 && /^-{3,}$/.test(lines[0].trim())) return "<hr>";
+
+        if (lines[0].startsWith("### ")) {
+          const heading = `<h3>${inline(lines[0].slice(4))}</h3>`;
+          return lines.length > 1 ? heading + prose(lines.slice(1).join("\n")) : heading;
+        }
+
         if (lines[0].startsWith("## ")) {
           const heading = `<h2>${inline(lines[0].slice(3))}</h2>`;
           return lines.length > 1 ? heading + prose(lines.slice(1).join("\n")) : heading;
@@ -336,6 +348,11 @@
           return `<ul>${lines
             .map((line) => `<li>${inline(line.replace(/^[-*]\s+/, ""))}</li>`)
             .join("")}</ul>`;
+        }
+        if (lines.every((line) => /^\d+[.)]\s+/.test(line))) {
+          return `<ol>${lines
+            .map((line) => `<li>${inline(line.replace(/^\d+[.)]\s+/, ""))}</li>`)
+            .join("")}</ol>`;
         }
         return `<p>${inline(lines.join(" "))}</p>`;
       })

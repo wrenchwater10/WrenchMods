@@ -506,7 +506,29 @@ p { margin: 0; }
   font-size: 20px;
   font-weight: 700;
 }
-.prose ul { margin: 0; padding-left: 22px; }
+.prose h3 {
+  margin-top: 24px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.prose hr {
+  margin: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--divider);
+}
+.prose .desc-figure { margin: 0; }
+.prose .desc-figure img {
+  width: 100%;
+  border-radius: var(--radius);
+}
+.prose .sub {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.prose ul,
+.prose ol { margin: 0; padding-left: 22px; }
 .prose li + li { margin-top: 4px; }
 .prose a { color: var(--link); text-decoration: none; }
 .prose a:hover { text-decoration: underline; }
