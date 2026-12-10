@@ -368,6 +368,21 @@
     return `<div class="meta-row">${items.join("")}</div>`;
   }
 
+  /* ---------------- creators ---------------- */
+
+  // mod.creators: [{ name, github, role }]. Without it, the site owner is shown.
+  function creatorsOf(mod) {
+    const list = (Array.isArray(mod.creators) ? mod.creators : []).filter((item) => item && item.name);
+    if (list.length) return list;
+    return [{ name: SITE.creator, github: USER, role: "Owner" }];
+  }
+
+  function authorLine(mod) {
+    return creatorsOf(mod)
+      .map((creator) => esc(creator.name))
+      .join(", ");
+  }
+
   /* ---------------- grid ---------------- */
 
   function modCard(mod) {
@@ -384,7 +399,7 @@
                alt="" width="64" height="64" loading="lazy" data-img="icon">
           <div class="card-head">
             <h3 class="card-title"><a href="#/mod/${id}">${esc(mod.name)}</a></h3>
-            <p class="card-author">by ${esc(SITE.creator)}</p>
+            <p class="card-author">by ${authorLine(mod)}</p>
             <p class="card-tagline">${esc(mod.tagline)}</p>
           </div>
         </div>
@@ -498,13 +513,21 @@
 
         <section class="side-card">
           <h2 class="side-title">Creators</h2>
-          <a class="creator" href="https://github.com/${esc(USER)}" target="_blank" rel="noopener">
-            <img src="https://github.com/${esc(USER)}.png?size=60" alt="" width="30" height="30" loading="lazy" data-img="icon">
-            <span>
-              <span class="creator-name">${esc(SITE.creator)}</span><br>
-              <span class="creator-role">Owner</span>
-            </span>
-          </a>
+          <div class="creators">
+            ${creatorsOf(mod)
+              .map((creator) => {
+                const handle = creator.github || USER;
+                return `
+            <a class="creator" href="https://github.com/${esc(handle)}" target="_blank" rel="noopener">
+              <img src="https://github.com/${esc(handle)}.png?size=60" alt="" width="30" height="30" loading="lazy" data-img="icon">
+              <span>
+                <span class="creator-name">${esc(creator.name)}</span><br>
+                <span class="creator-role">${esc(creator.role || "Creator")}</span>
+              </span>
+            </a>`;
+              })
+              .join("")}
+          </div>
         </section>
 
         <section class="side-card">

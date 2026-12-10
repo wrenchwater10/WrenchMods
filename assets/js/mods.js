@@ -13,6 +13,8 @@
      loaders      mod loaders (Fabric)
      license      for example "MIT"
      tags         short category names
+     creators     optional list of { name, github, role }; without it the
+                  site owner is shown as Owner
      icon         square image, 256x256 or larger
      previewImage wide image (16:8 works well)
      gallery      extra images for the Gallery tab
@@ -63,6 +65,47 @@ Made by wrenchwater10. Lyrics via LRCLIB, font is Inter Medium (OFL). Licensed u
     tags: ["HUD", "Utility"],
     icon: "./assets/img/spotify-hud-icon.png",
     previewImage: "./spotifyhudfiles/5543f279763c1cd0f8432ff78ce2aab69c230cf0.png",
+    gallery: [],
+  },
+  {
+    id: "wssfl",
+    name: "Wrench's Shitty Stuff for LiquidBounce",
+    tagline: "LiquidBounce add-on with modules that have no business being built in.",
+    description: `A [LiquidBounce](https://liquidbounce.net/) add-on for Minecraft 26.3. It adds modules that have no business being in the built-in categories, and everything it adds shows up under its own ClickGUI category, **wrench's bullshit stuff**.
+
+### Features
+- **PacketBurst**: press a key and the server gets a burst of packets. Set the trigger key, the payload, the amount, the delay and the radius. The burst runs in its own sequence, so the game does not freeze, and it stops as soon as you disable the module.
+- **Spotify Lyrics**: shows the current Spotify lyric line on the HUD, in one line or three (previous, current, next), with a karaoke fill. Long lines wrap up to three rows. Windows only.
+- **Now Playing**: shows the playing song as a card on the HUD: album cover, title, artist, live time and a progress bar.
+- **HUD editor**: add SpotifyLyrics or NowPlaying to the HUD, then drag it where you want it.
+- **One category**: the modules sit in their own **wrench's bullshit stuff** panel in the ClickGUI.
+
+### Dependencies
+- [LiquidBounce](https://liquidbounce.net/) 0.43.0+26.3, next to this jar in \`mods\`.
+- Minecraft 26.3 on Fabric, Java 25.
+- The Spotify modules need the Spotify desktop app on Windows. No account, login or token is needed.
+
+### Setup
+1. Build the add-on, or take \`WSSFL-1.0.0+26.3.jar\` from a release.
+2. Put the jar in your \`mods\` folder, next to the LiquidBounce jar.
+3. Start the game. \`.addon list\` shows it, and the ClickGUI gets a **wrench's bullshit stuff** panel.
+
+No releases yet. Until the first one is tagged, the download button opens the releases page.
+
+---
+
+Made by wrenchwater10, with codebuff-team as a contributor. Lyrics via LRCLIB. Licensed under GPL-3.0.
+<sub>AI-assisted development.</sub>`,
+    githubRepo: "wrenchwater10/wrenchs-shitty-stuff-for-liquidbounce",
+    mcVersions: ["26.3"],
+    loaders: ["Fabric"],
+    license: "GPL-3.0",
+    tags: ["LiquidBounce", "Utility", "HUD"],
+    creators: [
+      { name: "wrenchwater10", github: "wrenchwater10", role: "Owner" },
+      { name: "codebuff-team", github: "codebuff-team", role: "Contributor" },
+    ],
+    icon: "./liquidbounceaddonfiles/liquidbounce-addon-icon.svg",
     gallery: [],
   },
 ];

@@ -754,6 +754,7 @@ p { margin: 0; }
   background: var(--raised-2);
   object-fit: cover;
 }
+.creators { display: grid; gap: 10px; }
 .creator-name { font-size: 14px; font-weight: 600; line-height: 1.35; }
 .creator-role { color: var(--muted); font-size: 13px; }
 
