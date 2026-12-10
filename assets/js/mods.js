@@ -105,7 +105,7 @@ Made by wrenchwater10, with codebuff-team as a contributor. Lyrics via LRCLIB. L
       { name: "wrenchwater10", github: "wrenchwater10", role: "Owner" },
       { name: "codebuff-team", github: "codebuff-team", role: "Contributor" },
     ],
-    icon: "./liquidbounceaddonfiles/liquidbounce-addon-icon.svg",
+    icon: "./liquidbounceaddonfiles/icon.png",
     gallery: [],
   },
 ];
