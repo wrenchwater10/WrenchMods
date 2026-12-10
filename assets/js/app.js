@@ -26,6 +26,7 @@
     grid: $("#modsGrid"),
     empty: $("#emptyState"),
     search: $("#searchInput"),
+    suggest: $("#searchSuggest"),
     version: $("#filterVersion"),
     count: $("#resultCount"),
   };
@@ -229,6 +230,111 @@
       .join(" ")
       .toLowerCase()
       .includes(query);
+  }
+
+  /* ---------------- search suggestions ---------------- */
+
+  const suggest = { items: [], active: -1 };
+
+  function subsequence(text, query) {
+    let at = 0;
+    for (const char of query) {
+      at = text.indexOf(char, at);
+      if (at === -1) return false;
+      at += 1;
+    }
+    return true;
+  }
+
+  // Higher score means a closer match. The list is sorted by this score.
+  function matchScore(mod, q) {
+    const name = String(mod.name || "").toLowerCase();
+    const tagline = String(mod.tagline || "").toLowerCase();
+    const tags = (mod.tags || []).map((tag) => String(tag).toLowerCase());
+    const rest = [mod.description, mod.license, ...(mod.loaders || []), ...(mod.mcVersions || [])]
+      .join(" ")
+      .toLowerCase();
+
+    if (name === q) return 100;
+    if (name.startsWith(q)) return 90;
+    if (name.split(/\s+/).some((word) => word.startsWith(q))) return 80;
+    if (name.includes(q)) return 70;
+    if (tags.some((tag) => tag.includes(q))) return 55;
+    if (tagline.includes(q)) return 45;
+    if (name.split(/\s+/).some((word) => subsequence(word, q))) return 30;
+    if (tagline.includes(q) || rest.includes(q)) return 20;
+    if (subsequence(tagline, q)) return 10;
+    return 0;
+  }
+
+  function suggestMatches(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    return MODS.map((mod) => ({ mod, score: matchScore(mod, q) }))
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score || String(a.mod.name).localeCompare(String(b.mod.name)))
+      .slice(0, 6)
+      .map((entry) => entry.mod);
+  }
+
+  function closeSuggest() {
+    suggest.items = [];
+    suggest.active = -1;
+    if (!els.suggest) return;
+    els.suggest.hidden = true;
+    els.suggest.innerHTML = "";
+    els.search.setAttribute("aria-expanded", "false");
+    els.search.removeAttribute("aria-activedescendant");
+  }
+
+  function openSuggest() {
+    if (!els.suggest) return;
+    const query = els.search.value;
+    const list = suggestMatches(query);
+    suggest.items = list;
+    suggest.active = -1;
+
+    if (!query.trim()) {
+      closeSuggest();
+      return;
+    }
+
+    els.suggest.innerHTML = list.length
+      ? list
+          .map(
+            (mod, index) => `
+        <a class="suggest-item" role="option" id="suggest-${index}" tabindex="-1"
+           href="#/mod/${encodeURIComponent(mod.id)}" data-suggest="${index}">
+          <img class="suggest-icon" src="${esc(mod.icon || "./assets/img/icon.svg")}"
+               alt="" width="32" height="32" loading="lazy" data-img="icon">
+          <span class="suggest-text">
+            <span class="suggest-name">${esc(mod.name)}</span>
+            <span class="suggest-meta">${esc(mod.tagline)}</span>
+          </span>
+        </a>`
+          )
+          .join("")
+      : `<p class="suggest-empty">No mods match “${esc(query.trim())}”.</p>`;
+
+    els.suggest.hidden = false;
+    els.search.setAttribute("aria-expanded", "true");
+    wireImages(els.suggest);
+  }
+
+  function markSuggestActive(index) {
+    suggest.active = index;
+    $$(".suggest-item", els.suggest).forEach((item, itemIndex) => {
+      const active = itemIndex === index;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-selected", String(active));
+    });
+    const current = index >= 0 ? $(`#suggest-${index}`, els.suggest) : null;
+    if (current) {
+      els.search.setAttribute("aria-activedescendant", current.id);
+      current.scrollIntoView({ block: "nearest" });
+    } else {
+      els.search.removeAttribute("aria-activedescendant");
+    }
   }
 
   function buildFilters() {
@@ -559,6 +665,7 @@
   }
 
   function route() {
+    closeSuggest();
     const raw = location.hash.replace(/^#\/?/, "");
     const match = raw.match(/^mod\/([^/?#]+)/);
     if (match) {
@@ -589,10 +696,49 @@
 
     els.search.addEventListener("input", () => {
       clearTimeout(searchTimer);
+      openSuggest();
       searchTimer = setTimeout(() => {
         state.query = els.search.value;
         renderGrid();
       }, 120);
+    });
+
+    els.search.addEventListener("focus", () => {
+      if (els.search.value.trim()) openSuggest();
+    });
+
+    els.search.addEventListener("keydown", (event) => {
+      const count = suggest.items.length;
+
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        if (els.suggest.hidden) openSuggest();
+        if (!suggest.items.length) return;
+        event.preventDefault();
+        const step = event.key === "ArrowDown" ? 1 : -1;
+        markSuggestActive((suggest.active + step + count) % count);
+        return;
+      }
+
+      if (event.key === "Enter" && suggest.active >= 0) {
+        const item = suggest.items[suggest.active];
+        if (item) {
+          event.preventDefault();
+          closeSuggest();
+          location.hash = `#/mod/${encodeURIComponent(item.id)}`;
+        }
+        return;
+      }
+
+      if (event.key === "Escape" && !els.suggest.hidden) {
+        event.preventDefault();
+        closeSuggest();
+      }
+    });
+
+    els.suggest.addEventListener("click", () => closeSuggest());
+
+    document.addEventListener("pointerdown", (event) => {
+      if (!event.target.closest(".search")) closeSuggest();
     });
 
     els.version.addEventListener("change", () => {

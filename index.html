@@ -19,13 +19,16 @@
     <div class="wrap header-inner">
       <a class="brand" href="#/">wrench's mods</a>
 
-      <label class="search">
+      <div class="search">
         <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
           <path d="m20 20-3.5-3.5"></path>
         </svg>
-        <input id="searchInput" class="search-input" type="search" placeholder="Search mods" autocomplete="off" aria-label="Search mods">
-      </label>
+        <input id="searchInput" class="search-input" type="search" placeholder="Search mods" autocomplete="off"
+               aria-label="Search mods" role="combobox" aria-autocomplete="list"
+               aria-expanded="false" aria-controls="searchSuggest">
+        <div class="search-suggest" id="searchSuggest" role="listbox" aria-label="Matching mods" hidden></div>
+      </div>
 
       <nav class="nav" aria-label="Main">
         <a class="nav-link" href="#/">Mods</a>
